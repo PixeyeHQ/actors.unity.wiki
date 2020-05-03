@@ -196,5 +196,34 @@ if (entity.Get(out cAnimation, out cMotion))
 				 
 }
 ```
+### Как создавать без региона Helper (Advanced)
 
+Если мы не хотим использовать хелперы в классах компонентов, то можем воспользоваться аттрибутом:
+```csharp
+     [ActorsComponent]
+```
+и создавать обычные классы без сниппетов, указав атрибут класса:
+```csharp
+using Pixeye.Actors;
+ using UnityEngine;
+ 
+ namespace Components
+ {
+     [ActorsComponent]
+     public class ComponentClick
+     {
+         public string Id;
+         public Vector2 Point;
+     }
+ }
+```
 
+в этом случае быстрый доступ к компоненту через метод 
+
+```csharp
+var cClick = entity.ComponentClick()// вызовет ошибку компилляции
+```
+будет недоступен, для доступа к компоненту используйте другие способы, указанные выше или
+```csharp
+var cClick = Storage<ComponentClick>.components[entity.id]; 
+```
