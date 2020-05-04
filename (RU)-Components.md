@@ -228,21 +228,3 @@ var cClick = entity.ComponentClick()// вызовет ошибку компил�
 ```csharp
 var cClick = Storage<ComponentClick>.components[entity.id]; 
 ```
-**2. назначение компонента сущности**
-
-автоматический конструктор через Set работать не будет
-```
-var click = entity.Set<ComponentClick>(); // вызовет null ref при выполнении
-click.Id = id
-click.Point = point;
-```
-
-используйте конструктор и добавление раздельно
-```
-var click = new ComponentClick()
-{
-	Id = id,
-	Point = point
-};
-entity.Set(click);
-```
