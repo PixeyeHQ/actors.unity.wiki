@@ -2,6 +2,7 @@
 
 - [[Framework setup|Setup]]
 - [[Project organization|Project organization]]
+- [[Migration to Actors 2020.06|Migration-to-Actors-2020.06]]
 - [[Scene organization|Scene organization]]
 - [[Reactive components|(ENG) Observers]]
 - [[Factory|Factory]]
