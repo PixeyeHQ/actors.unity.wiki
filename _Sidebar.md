@@ -1,12 +1,10 @@
-### ENG
+### Manual
 
 - [[Framework setup|Setup]]
 - [[Project organization|Project organization]]
 - [[Scene organization|Scene organization]]
 - [[Reactive components|(ENG) Observers]]
 - [[Factory|Factory]]
-### Manual
-
 - [[Components|Components]]
 - [[Actor|Actor]]
 - [[Processing|Processing]]
