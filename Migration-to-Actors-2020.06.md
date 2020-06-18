@@ -7,3 +7,9 @@ The old version of Actors was built around the service locator, Toolbox. It prov
 The new version of Actors was designed around having independent game states called layers. You can have one or two or how many you like layers working at once and they treat each other nicely. Of course, everything has its price and the price is that your API becomes layer-specific and you have to somehow provide the layer info to your code.
 
 ### Starters -> Layers
+| Starters                          | Layers
+|-----------------------------------|-----------------------------------------
+| You can have only **one** starter active. | You can have many layers at the same time.
+| You can use starter **only** on the main scene. | You may have a layer per scene.
+| Starters are only providers to the global game state. They don't hold any logic. | The layer **is** a game state and holds all services and framework related API for the state.
+| You directly call API like ```Entity.Create``` | You call layer API like ```Layer.Entity.Create```
