@@ -1,3 +1,4 @@
+## WORK IN PROGRESS
 This is a guide to help you migrate to the new version of Actors (2020.06 and later). Please note that it may be incomplete. If you didn't find something then feel free to ask on the [Discord](https://discord.com/invite/Szv4eTA) server.
 
 ### Architecture differences
@@ -12,4 +13,4 @@ The new version of Actors was designed around having independent game states cal
 | You can have only **one** starter active. | You can have many layers at the same time.
 | You can use starter **only** on the main scene. | You may have a layer per scene.
 | Starters are only providers to the global game state. They don't hold any logic. | The layer **is** a game state and holds all services and framework related API for the state.
-| You directly call API like ```Entity.Create``` | You call layer API like ```Layer.Entity.Create```
+| You directly call API like ```Entity.Create```. | You call layer API like ```Layer.Entity.Create```.
