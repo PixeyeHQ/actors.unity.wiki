@@ -1,22 +1,22 @@
 ## WORK IN PROGRESS
 This is a guide to help you migrate to the new version of Actors (2020.06 and later). Please note that it may be incomplete. If you didn't find something then feel free to ask on the [Discord](https://discord.com/invite/Szv4eTA) server.
 
-### Architecture differences
+## 🚧 Architecture differences
 
 The old version of Actors was built around the service locator, Toolbox. It provided all the API related to the global game state. It's a simple approach but doesn't play well when your game has several states that could work together. This naturally leads to bad multi-scene support. 
 
 The new version of Actors was designed around having independent game states called layers. You can have one or two or how many you like layers working at once and they treat each other nicely. Of course, everything has its price and the price is that your API becomes layer-specific and you have to somehow provide the layer info to your code.
 
-### 📃 Starters -> Layers
+### Starters -> Layers
 | Starters                          | Layers
 |-----------------------------------|-----------------------------------------
 | You can have only **one** starter active. | You can have many layers at the same time.
 | You can use starter **only** on the main scene. | You may have a layer per scene.
 | Starters are only providers to the global game state. They don't hold any logic. | The layer **is** a game state and holds all services and framework related API for the state. There are no global states of the game at all.
-| You directly call API like ```Entity.Create```. | You call layer API like ```Layer.Entity.Create```.
+| You directly call API like ```Entity.Create``` | You call layer API like ```Layer.Entity.Create```
 | When the main scene is reloaded or changed the global state of the game is cleaned. Removing/Adding sub-scenes doesn't affect the global state. | The specific layer is cleaned when the related scene is removed/changed.
 
-### 📃 API changes
+### API changes
 | Old                          | New
 |-----------------------------------|-----------------------------------------
 |```Entity.Create```|```Layer.Entity.Create```
@@ -24,4 +24,15 @@ The new version of Actors was designed around having independent game states cal
 |```ProcessorUpdate```|```Layer.Engine```
 |```this.ValueChange```|```Layer.Observer.Add```
 |```Obj.Spawn```|```Layer.Obj.Create```
- 
+
+
+### Routines changes
+All API for routines are injected into the layer. 
+| Old                          | New
+|-----------------------------------|-----------------------------------------
+|```routines.run(YourIenumerator())```|```Layer.Run(YourIenumerator())```
+|```coroutune``` as a callback.|```RoutineCall``` as a callback.
+
+## 🚧 Removed API
+### Timers
+Instead of using timers use ```Layer.WaitFor(1.0f, YourAction());```. Note that this is a routine so it can be stopped and cached like any other routine.
