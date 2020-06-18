@@ -33,6 +33,31 @@ All API for routines are injected into the layer. The API mostly the same but yo
 |```routines.run(YourIenumerator())```|```Layer.Run(YourIenumerator())```
 |```coroutune``` as a callback.|```RoutineCall``` as a callback.
 
+### 💬 When I can drop ```Layer``` keyword?
+There are some cases where you don't have to use ```layer``` keyword. There are 3 types that are aware of their layer by the default and inject layer services to itself.
+* **Processor**: Know about the layer its injected to. 
+* **Monocached**: Knows about the layer it belongs to. Any objects on the scene with a layer belong to that layer.
+* **Actor**: Actors are inherited from the Monocached class.
+
+In the case of these types, you can write any layer-specific module without a layer keyword. 
+```csharp
+  public class ProcessorTest: Processor, ITick
+  {
+    public void Tick(float dt)
+    {
+      if (Input.GetKeyDown(KeyCode.Space))
+      {
+        // We refer to the ProcessorTest layer.
+        Obj.Create("Alpaca");
+
+        // We ca write like this but it's not necessary.
+        Layer.Obj.Create("Alpaca");
+      }
+    }
+  }
+```
+
+
 ## 🚧 Removed API
 ### Timers
 Instead of using timers use ```Layer.WaitFor(1.0f, YourAction());```. Note that this is a routine so it can be stopped and cached like any other routine.
