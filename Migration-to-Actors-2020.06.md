@@ -27,7 +27,7 @@ The new version of Actors was designed around having independent game states cal
 
 
 ### Routines changes
-All API for routines are injected into the layer. 
+All API for routines are injected into the layer. The API mostly the same but you need to call it from the layer.
 | Old                          | New
 |-----------------------------------|-----------------------------------------
 |```routines.run(YourIenumerator())```|```Layer.Run(YourIenumerator())```
