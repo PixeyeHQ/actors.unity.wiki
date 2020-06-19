@@ -24,7 +24,7 @@ The new version of Actors was designed around having independent game states cal
 |```ProcessorUpdate```|```Layer.Engine```
 |```this.ValueChange```|```Layer.Observer.Add```
 |```Obj.Spawn```|```Layer.Obj.Create```
-
+|```ProcessorScene.Get```|```Layer.GetObj```
 
 ### Routines changes
 All API for routines are injected into the layer. The API mostly the same but you need to call it from the layer.
@@ -56,6 +56,16 @@ In the case of these types, you can write any layer-specific module without a la
     }
   }
 ```
+### 💬 Can I get a layer from an entity or a game object?
+```csharp
+ent entity; // some entity
+var layer = entity.layer; // layer entity belongs to.
+```
+```csharp
+GameObject go; // some object
+go.GetLayer(); // layer obj belongs to.
+```
+
 
 
 ## 🚧 Removed API
