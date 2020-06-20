@@ -124,7 +124,7 @@ entity.Has(Tag.Jump);
 // проверка есть ли у сущность хотя бы один из указанных тэгов
 entity.HasAny(Tag.Jump, Tag.Attack, Tag.Roll);
 // добавить указанный тэг
-entity.Add(Tag.Jump);
+entity.Set(Tag.Jump);
 // удалить указанный тэг
 entity.Remove(Tag.Jump);
 // удалить полностью указанный тэг
