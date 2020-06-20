@@ -19,9 +19,9 @@
 - [[Организация проекта|(RU) Project organization]]
 - [[Организация сцен|(RU) Scene organization]]
 - [[Реактивные компоненты|(RU) Observers]]
-- [[Фабрики|(RU) Factory]]
+
 - [[Шаблоны|(RU) Templates]]
-- [[Книга рецептов Unity3d|https://github.com/dimmpixeye/Unity3d-Cook-Book]]
+
 
 ### Справка
 
