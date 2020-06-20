@@ -10,8 +10,3 @@
 - [[Акторы|(RU) Actors]]
 - [[Модели|(RU) Models]]
 - [[Тэги|(RU) Tags]] 
-
-### (RU) API
-- [[Actor|(RU) Actor]]
-- [[Entity| (RU) Entity]]
-- [[HelperFramework| (RU) HelperFramework]]
