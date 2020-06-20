@@ -1,4 +1,3 @@
-## WORK IN PROGRESS
 This is a guide to help you migrate to the new version of Actors (2020.06 and later). Please note that it may be incomplete. If you didn't find something then feel free to ask on the [Discord](https://discord.com/invite/Szv4eTA) server.
 
 ## 🚧 Architecture differences
