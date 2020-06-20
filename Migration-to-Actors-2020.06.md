@@ -24,8 +24,11 @@ The new version of Actors was designed around having independent game states cal
 |```ProcessorUpdate```|```Layer.Engine```
 |```this.ValueChange```|```Layer.Observer.Add```
 |```Obj.Spawn```|```Layer.Obj.Create```
-|```ProcessorScene.Get```|```Layer.GetObj```
-
+|```ProcessorScene.Get```|```Layer.GetObj```,```Layer.GetObjByTag```  
+|```ProcessorSignals.Send```|```Layer.Send```  
+|```entity.Get(out T)```|```entity.TryGet(out T)```
+|```entity.AddGet```|```entity.Get```
+  
 ### Routines changes
 All API for routines are injected into the layer. The API mostly the same but you need to call it from the layer.
 | Old                          | New
@@ -65,9 +68,45 @@ var layer = entity.layer; // layer entity belongs to.
 GameObject go; // some object
 go.GetLayer(); // layer obj belongs to.
 ```
-
-
+### 💬 Can I access another layer from my current layer?
+This is possible. You can easily touch any layer just by starting your command with the ```layer``` name keyword.
+```csharp
+ var e = LayerApp.Entity.Create();
+ var e2 = LayerLevel.Entity.Create();
+ var e3 = LayerGameUi.Entity.Create();
+```
+### 💬 How signals are working now?
+Signals are located inside of the layer. You send signals to a specific layer. If you need to send a signal to every active layer then use this pattern:
+```csharp
+SignalTest mysignal;
+Every.Layer.Send(mysignal);
+```
+### Processor Changes
+### HandleEvents
+Use ``` HandleEcsEvents ``` instead of ``` HandleEvents ```
+```csharp
+public class ProcessorBlockers : Processor
+{
+  Group<ComponentBlocker> blockers;
+  public override void HandleEcsEvents()
+  {
+      foreach (var blocker in blockers.added)
+      {
+        // do stuff.
+      }
+  }
+}
+```
+### 💬 How does Processor<T> works now?
+#### Old
+```Processor<T,Y,U>``` was a class that created a group for you. This group was called ```source``` and was filtered by types you add to your ```Processor<T,Y,U>```
+#### New
+You can look at how it works now [here](https://github.com/PixeyeHQ/actors.unity#-ecs-signals).
 
 ## 🚧 Removed API
 ### Timers
 Instead of using timers use ```Layer.WaitFor(1.0f, YourAction());```. Note that this is a routine so it can be stopped and cached like any other routine.
+### Entity.Add
+Use ```entity.Get``` instead of ```entity.Add```. The reason for this change is that if you *know* that component exists you can easily get it with ```entity.YourComponentName()``` pattern. ```entity.Get``` will check if there is no component and auto-create it.
+### Entity.AddGet
+ Use ```entity.Get``` instead of ```entity.AddGet```. The reason for this change is that if you *know* that component exists you can easily get it with ```entity.YourComponentName()``` pattern. ```entity.Get``` will check if there is no component and auto-create it.
