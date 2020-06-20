@@ -81,7 +81,6 @@ SignalTest mysignal;
 Every.Layer.Send(mysignal);
 ```
 ### Processor Changes
-### HandleEvents
 Use ``` HandleEcsEvents ``` instead of ``` HandleEvents ```
 ```csharp
 public class ProcessorBlockers : Processor
@@ -96,9 +95,9 @@ public class ProcessorBlockers : Processor
   }
 }
 ```
-### 💬 How does Processor<T> works now?
+### 💬 What ```Processor<T>``` do?
 #### Old
-```Processor<T,Y,U>``` was a class that created a group for you. This group was called ```source``` and was filtered by types you add to your ```Processor<T,Y,U>```
+```Processor<T>``` was a class that created a group for you. This group was called ```source``` and was filtered by types you add to your ```Processor<T>```
 #### New
 You can look at how it works now [here](https://github.com/PixeyeHQ/actors.unity#-ecs-signals).
 
