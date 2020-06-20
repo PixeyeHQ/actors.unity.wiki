@@ -20,9 +20,6 @@
 - [[Организация сцен|(RU) Scene organization]]
 - [[Реактивные компоненты|(RU) Observers]]
 
-- [[Шаблоны|(RU) Templates]]
-
-
 ### Справка
 
 - [[Основы|(RU) Basics]]
