@@ -277,7 +277,6 @@ Shortcut для вызова сниппета - `comp`. После чего на
 ```csharp
 #set($FullName = ${NAME}) 
 #set($end = $FullName.substring(9))
-#set($component = $FullName.substring(1))
 
 
 using Pixeye.Actors;
@@ -295,13 +294,13 @@ namespace Pixeye.Source
     {
         public const string $end = "Pixeye.Source.$FullName";
     
-        internal static ref ${FullName} c$component(in this ent entity)
+        internal static ref ${FullName} component$end(in this ent entity)
         => ref Storage<${FullName}>.components[entity.id];
     }
     
    sealed class Storage${FullName} : Storage<${FullName}>
      {
-         public override ${FullName} Create() => new ${FullName}();
+        public override ${FullName} Create() => new ${FullName}();
          
         public override void Dispose(indexes disposed)
         {
@@ -310,7 +309,6 @@ namespace Pixeye.Source
                 ref var component = ref components[index];
             }
         }
-         
      }
     #endregion
 }
