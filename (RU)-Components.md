@@ -271,7 +271,7 @@ Shortcut для вызова сниппета - `comp`. После чего на
 Воспользуйтесь этим меню:  
 ![Меню Code Templates](https://i.gyazo.com/a562d8ff8f30bdf2763c5e9efbefbe96.png)  
   
-Если этого пункта нет, то перейдите в `Settings/Preferences -> Editor | File Templates | Other Languages`. Нажмите `+`, укажите расширение `.cs` в соответствующем поле.
+Если этого пункта нет, то перейдите в `Settings/Preferences -> Editor | File Templates | Other Languages`. Нажмите `+`, укажите расширение `cs` в соответствующем поле.
 
 Укажите текст шаблона:  
 ```csharp
