@@ -1,4 +1,4 @@
-( Актуально на 28.09.2019 )
+( Актуально на 19.07.2020 )
 ## Обработчики
 
 Обработчики - это название для всех систем, менеджеров, контроллеров и "глобальных" скриптов. 
@@ -12,25 +12,23 @@
  }
 ```
 ## Где объявлять
-Как правило обработчики добавляются в Toolbox через Starter класс.
+Обработчики добавляются в Toolbox через Layer класс.
 
 ```csharp
-public class StarterLevel1 : Starter
-{
-	protected override void Setup()
+    	public class LayerDefault : Layer<LayerDefault>
 	{
-		 
-		Add<ProcessorInputConnect>();
- 
-		Add<ProcessorgPlayer>();
-		Add<ProcessorgMotion>();
-		Add<ProcessorRender>();
-		Add<ProcessorRenderShoot>();
-		
-		Add<ProcessorMotionBlur>();
-		Add<ProcessorCamera>();
-         }
-}
+        // Use to add processors and set up a layer.
+		protected override void Setup()
+		{
+			Add<MobBehaviourProcessor>();
+			Add<ProcessorMovePlayer>();
+		}
+
+		// Use to clean up custom stuff before the layer gets destroyed.
+		protected override void OnLayerDestroy()
+		{
+		}
+	}
 ```
 ## Дополнительные интерфейсы
 Если обработчику нужны апдейты то используются интерфейсы ITick, ITickFixed, ITickLate.
@@ -211,7 +209,7 @@ ProcessorGroups.Setup(this);
 ```
 _Это продвинутая техника и вы должны точно понимать зачем вам это и как работать с этим._
 
-- Группы обрабатываю сущности. Одна и та же сущность может работать в нескольких группах одновременно.
+- Группы обрабатывают сущности. Одна и та же сущность может работать в нескольких группах одновременно.
 Например первая группа обрабатывает движения, а вторая рендер одного и того же объекта. 
 
 - Имеет большое значение как обработчики следуют друг за другом. Код обрабатывается сверху вниз по очереди. Иногда ситуация не бажная, а просто требует поменять местами процессы.
