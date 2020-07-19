@@ -208,6 +208,8 @@ Shortcut для вызова сниппета - `comp`. После двойно�
 Настройте `change macro` для `namespace`:  
 
 ![macro](https://i.gyazo.com/891d22af20b4f0d5dc8e9a01db0ec853.png)  
+Шорткат для вызова - `comp`. Нужно ввести имя компонента без префикса `Component`.  
+
 [Руководство](https://www.jetbrains.com/help/idea/creating-and-editing-live-templates.html "live templates for rider") по сниппетам.  
 
 </details>  
