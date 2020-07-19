@@ -85,7 +85,7 @@ namespace Pixeye.Source
     #endregion
 }
 ```
-##### Сниппеты  
+##### Сниппеты и файловые шаблоны  
 <details>
 	<summary>Visual Studio</summary>
 
@@ -165,8 +165,8 @@ Shortcut для вызова сниппета - `comp`. После двойно�
 
 <details>
 <summary>Live Template in Rider</summary>  
-	
-Перейдите в `Settings -> Editor -> Live template`. Выберите C#, нажмите `New template` (справа ввверху). Заполните поле кода сниппета:
+  
+Перейдите в `Settings -> Editor -> Live template`. Выберите C#, нажмите `New template` (справа вверху). Заполните поле кода сниппета:
 ```csharp
     public class Component$shortname$
      {
@@ -269,6 +269,55 @@ Shortcut для вызова сниппета - `comp`. После чего на
 ##### File Templates
 <details>
 	<summary>Rider</summary>  
+  
+
+**Вариант 1**  
+Перейдите в `Settings -> Editor | File Templates | Unity`, нажмите кнопку `New template`.  
+Заполните поля настроек следующим образом:  
+![Поля настроек справа от поля ввода кода сниппета](https://i.gyazo.com/4f28fabcf053ce05a1eb60a9d33ee3bb.png)  
+Введите код сниппета:  
+```csharp
+using Pixeye.Actors;
+namespace $NAMESPACE$
+{
+	public class Component$SHORT_NAME$
+	{
+		$END$
+	}
+	#region HELPERS
+		public static partial class Component
+		{
+			public const string $SHORT_NAME$ = "$NAMESPACE$.Component$SHORT_NAME$";
+			internal static ref Component$SHORT_NAME$ Component$SHORT_NAME$(in this ent entity)
+				=> ref Storage<Component$SHORT_NAME$>.components[entity.id];
+		}
+	
+		sealed class Storage$SHORT_NAME$ : Storage<Component$SHORT_NAME$>
+		{
+			public override Component$SHORT_NAME$ Create() => new Component$SHORT_NAME$();
+	     
+			public override void Dispose(indexes disposed)
+			{
+				foreach (var id in disposed)
+				{
+					ref var component = ref components[id];
+					//dispose(reset) logic
+				}
+			}
+		}
+	#endregion
+}  
+```  
+После этого нажмите `Edit variables`, измените порядок следования переменных, с помощью кнопки `change macro` укажите нужный макрос для `SHORT_NAME`:  
+![Окно Edit variables](https://i.gyazo.com/f73f9cdf24c831287bf73513389dbc8a.png)  
+Щелкните по `NAMESPACE`, назначьте ей макрос и не забудьте переключить на `not editable`:  
+![SHORTNAME-valiable](https://i.gyazo.com/6c6c3067d3122a933d235a9d67790904.png)  
+Нажмите `Done`. Не забудьте добавить ваш шаблон в `Quick List` (значок молнии):  
+![С помощью стрелки вправо можно добавить шаблон в quick-list](https://i.gyazo.com/8b2855fa2ca4f91a265add230c9aa4df.png)  
+С помощью стрелки вправо можно добавить шаблон в quick-list.  
+**При создании файла имя введите без префикса. Класс будет иметь имя ComponentName, а файл - Name.**  
+
+**Вариант 2**  
 
 Воспользуйтесь этим меню:  
 ![Меню Code Templates](https://i.gyazo.com/a562d8ff8f30bdf2763c5e9efbefbe96.png)  
