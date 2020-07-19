@@ -115,6 +115,30 @@ _На заметку_
 * Все компоненты уничтоженной сущности помечаются как неактивные. Сущность выходит из обращения всех групп. При этом отрабатываются все события выхода из групп если такие присутствуют. 
 * Если актор был использован в пуле объектов, то его GameObject будет деактивирован для последующего использования. 
 
-> Уничтожение является отложенным действием и произойдет на следующий кадр.
+> Уничтожение является отложенным действием и произойдет на следующий кадр.  
+# Файловые шаблоны  
+<details>
+<summary>Rider</summary>  
+
+Код шаблона:  
+```csharp
+using Pixeye.Actors;
+
+namespace $NAMESPACE$
+{
+	public class $CLASS$ : Actor
+	{
+		$END$
+		protected override void Setup()
+		{
+		}
+	}
+}
+```  
+Настройки `macro` для перменных:  
+`CLASS` - Current file name without extension with all non-alphanumeric replaced with underscores  
+
+`NAMESPACE` - Default namespace for current file
+</details>
 
 
