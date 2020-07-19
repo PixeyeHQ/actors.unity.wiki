@@ -183,7 +183,34 @@ var cObject   = entity.ComponentObject();
 var cMotion   = entity.ComponentMotion();
 }
 ```
-Дополнительные проверки на наличие компонента не нужны так как группы фильтруются раньше обработки. При уходе нужного компонента группа уберет сущность. Можно догадаться, что обращаясь к entity мы можем попытаться вытащить любой компонент, даже если его нет в группе, однако это небезопасно и так лучше не делать.
+Дополнительные проверки на наличие компонента не нужны так как группы фильтруются раньше обработки. При уходе нужного компонента группа уберет сущность. Можно догадаться, что обращаясь к entity мы можем попытаться вытащить любой компонент, даже если его нет в группе, однако это небезопасно и так лучше не делать.  
+## Файловые шаблоны  
+<details>
+<summary>Rider</summary>  
+
+Код шаблона:  
+```csharp
+using Pixeye.Actors;
+
+namespace $NAMESPACE$
+{
+	sealed class $CLASS$ : Processor, ITick
+	{
+		// Group Example Group<ComponentAlpaca> groupAlpacas = default;
+		$END$
+
+		public void Tick(float delta)
+		{
+		}
+	}
+}
+```  
+Настройки `macro` для переменных:  
+`CLASS` - Current file name without extension with all non-alphanumeric replaced with underscores  
+`NAMESPACE` - Default namespace for current file  
+Больше про файловые шаблоны написано в руководстве по [компонентам](https://github.com/PixeyeHQ/actors.unity/wiki/%28RU%29-Components).
+</details>  
+
 
 ## На заметку
 
