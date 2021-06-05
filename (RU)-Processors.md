@@ -208,7 +208,7 @@ namespace $NAMESPACE$
 Настройки `macro` для переменных:  
 `CLASS` - Current file name without extension with all non-alphanumeric replaced with underscores  
 `NAMESPACE` - Default namespace for current file  
-Больше про файловые шаблоны написано в руководстве по [компонентам](https://github.com/PixeyeHQ/actors.unity/wiki/%28RU%29-Components).
+Это `Вариант 1` файловых шаблонов из руководства по [компонентам](https://github.com/PixeyeHQ/actors.unity/wiki/%28RU%29-Components). Обязательно обратите внимание на опцию `Availability` при настройке, иначе шаблон может не отображаться в меню Add.
 </details>  
 
 
