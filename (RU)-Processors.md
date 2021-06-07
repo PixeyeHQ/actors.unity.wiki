@@ -63,7 +63,7 @@ public class ProcessorMotion : Processor, ITick, ITickFixed
 {
 public Group<ComponentMotion, ComponentRigidbody, ComponentObject> groupMotion;
 
-public override void HandleEvents()
+public override void HandleEcsEvents()
 {
 	       // do something with added entities. 
 	       foreach (ent entity in groupMotion.added)
@@ -145,9 +145,9 @@ public ProcessorMotion()
 
 Ближайшие аналоги это методы OnEnable/OnDisable у monobehavior класса.
 Обрабатываются Все сущности добавленные или удаленные из группы за последний процессор.
-Для этого в процессоре вызывается метод HandleEvents.
+Для этого в процессоре вызывается метод HandleEcsEvents.
 ```csharp
-public override void HandleEvents()
+public override void HandleEcsEvents()
 {
 	       // do something with added entities. 
 	       foreach (ent entity in groupMotion.added)
